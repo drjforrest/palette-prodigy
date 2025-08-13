@@ -122,11 +122,11 @@ export default function PaletteProdigyHome() {
               </Sheet>
               <Button variant="outline" size="icon" onClick={addColor} disabled={colors.length >= MAX_COLORS}><Plus className="h-4 w-4" /></Button>
               <Button variant="outline" size="icon" onClick={removeColor} disabled={colors.length <= MIN_COLORS}><Minus className="h-4 w-4" /></Button>
-              <Link href={`/shades?colors=${colorsQuery}`} passHref>
-                <Button asChild variant="default">
-                  <span><Eye className="mr-2 h-4 w-4" /> View Shades</span>
-                </Button>
-              </Link>
+              <Button asChild variant="default">
+                <Link href={`/shades?colors=${colorsQuery}`}>
+                  <Eye className="mr-2 h-4 w-4" /> View Shades
+                </Link>
+              </Button>
             </div>
           </div>
         </header>
