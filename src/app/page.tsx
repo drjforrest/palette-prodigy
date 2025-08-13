@@ -124,7 +124,7 @@ export default function PaletteProdigyHome() {
               <Button variant="outline" size="icon" onClick={removeColor} disabled={colors.length <= MIN_COLORS}><Minus className="h-4 w-4" /></Button>
               <Link href={`/shades?colors=${colorsQuery}`} passHref>
                 <Button asChild variant="default">
-                  <a><Eye className="mr-2 h-4 w-4" /> View Shades</a>
+                  <span><Eye className="mr-2 h-4 w-4" /> View Shades</span>
                 </Button>
               </Link>
             </div>
