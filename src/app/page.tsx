@@ -165,11 +165,11 @@ export default function PaletteProdigyHome() {
                 onDrop={() => handleDrop(color.id)}
                 onDragEnd={handleDragEnd}
               >
-                <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button variant="ghost" size="icon" className="cursor-grab active:cursor-grabbing" onMouseDown={(e) => e.stopPropagation()}>
-                        <GripVertical />
+                      <Button variant="ghost" size="icon" className="cursor-grab active:cursor-grabbing h-12 w-12" onMouseDown={(e) => e.stopPropagation()}>
+                        <GripVertical className="h-8 w-8" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent><p>Drag to reorder</p></TooltipContent>
