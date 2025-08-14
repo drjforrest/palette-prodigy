@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
-import { Lock, Unlock, GripVertical, RefreshCw, Wand2, Plus, Minus, Eye, Copy } from 'lucide-react';
+import { Lock, Unlock, GripVertical, RefreshCw, Wand2, Plus, Minus, Eye, Copy, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Sheet, SheetTrigger } from '@/components/ui/sheet';
@@ -104,6 +104,14 @@ export default function PaletteProdigyHome() {
     toast({ title: `Copied ${hex} to clipboard!` });
   };
   
+  const handleExport = () => {
+    const hexCodes = colors.map(c => c.hex).join(', ');
+    toast({
+      title: 'Export Palette',
+      description: `Ready to export: ${hexCodes}`,
+    });
+  };
+
   const colorsQuery = useMemo(() => colors.map(c => c.hex.substring(1)).join(','), [colors]);
 
   return (
@@ -122,10 +130,14 @@ export default function PaletteProdigyHome() {
               </Sheet>
               <Button variant="outline" size="icon" onClick={addColor} disabled={colors.length >= MAX_COLORS}><Plus className="h-4 w-4" /></Button>
               <Button variant="outline" size="icon" onClick={removeColor} disabled={colors.length <= MIN_COLORS}><Minus className="h-4 w-4" /></Button>
-              <Button asChild variant="default">
+              <Button asChild variant="outline">
                 <Link href={`/shades?colors=${colorsQuery}`}>
                   <Eye className="mr-2 h-4 w-4" /> View Shades
                 </Link>
+              </Button>
+              <Button onClick={handleExport} variant="default">
+                <Download className="mr-2 h-4 w-4" />
+                Export
               </Button>
             </div>
           </div>
